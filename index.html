@@ -1,0 +1,1242 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Organização</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">O</div>
+            <div>
+                <h2>Organização</h2>
+                <span>Personal workspace</span>
+            </div>
+        </div>
+
+        <span class="nav-label">WORKSPACE</span>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">
+                <span class="nav-icon" data-icon="dashboard"></span>
+                Visão geral
+            </button>
+
+            <button class="nav-item" data-page="disciplinas">
+                <span class="nav-icon" data-icon="book"></span>
+                Disciplinas
+            </button>
+
+            <button class="nav-item" data-page="financeiro">
+                <span class="nav-icon" data-icon="wallet"></span>
+                Financeiro
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-item" data-page="configuracoes">
+                <span class="nav-icon" data-icon="settings"></span>
+                Configurações
+            </button>
+
+            <div class="profile">
+                <div class="avatar" id="avatar">L</div>
+                <div>
+                    <strong id="profile-name">Luiza</strong>
+                    <span>Estudante de BSI</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="workspace">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button id="toggle-sidebar" class="icon-button"
+                    aria-label="Alternar menu">
+                    <span data-icon="menu"></span>
+                </button>
+
+                <span id="breadcrumb">Visão geral</span>
+            </div>
+
+            <div class="topbar-right">
+                <select id="semestre-atual" aria-label="Semestre atual">
+                </select>
+
+                <button id="toggle-theme" class="icon-button"
+                    aria-label="Alternar tema">
+                    <span data-icon="sun"></span>
+                </button>
+            </div>
+
+        </header>
+
+        <main>
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow" id="data-atual"></p>
+                        <h1 id="saudacao">Olá, Luiza.</h1>
+                        <p class="subtitle">
+                            Acompanhe sua rotina em um só lugar.
+                        </p>
+                    </div>
+
+                    <button class="btn primary" data-action="nova-tarefa">
+                        + Nova tarefa
+                    </button>
+                </div>
+
+                <!-- INDICADORES -->
+                <div class="summary-grid">
+
+                    <article class="summary-card">
+                        <div class="summary-label">
+                            <span data-icon="wallet"></span>
+                            Saldo disponível
+                        </div>
+                        <h2 id="dashboard-saldo">R$ 0,00</h2>
+                        <small>Finanças pessoais</small>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-label">
+                            <span data-icon="tasks"></span>
+                            Tarefas pendentes
+                        </div>
+                        <h2 id="dashboard-pendencias">0</h2>
+                        <small id="dashboard-prazo">
+                            Nenhuma entrega próxima
+                        </small>
+                    </article>
+
+                    <article class="summary-card">
+                        <div class="summary-label">
+                            <span data-icon="book"></span>
+                            Disciplinas
+                        </div>
+                        <h2 id="dashboard-disciplinas">0</h2>
+                        <small>Semestre atual</small>
+                    </article>
+
+                </div>
+
+                <!-- HORÁRIO SEMANAL -->
+                <article class="panel schedule-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Horário semanal</h2>
+                            <p>Organize sua rotina de aulas.</p>
+                        </div>
+
+                        <button class="btn secondary"
+                            data-action="editar-horarios">
+                            Editar horário
+                        </button>
+                    </div>
+
+                    <div class="schedule-scroll">
+                        <div id="grade-horaria"></div>
+                    </div>
+
+                    <div class="schedule-legend" id="legenda-horario">
+                    </div>
+
+                </article>
+
+                <!-- TAREFAS E AULAS -->
+                <div class="dashboard-grid">
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Próximas tarefas</h2>
+                                <p>Atividades e avaliações pendentes.</p>
+                            </div>
+
+                            <button class="icon-button"
+                                data-action="nova-tarefa"
+                                aria-label="Adicionar tarefa">
+                                +
+                            </button>
+                        </div>
+
+                        <div class="task-filters">
+                            <button class="filter active"
+                                data-task-filter="pendentes">
+                                Pendentes
+                            </button>
+
+                            <button class="filter"
+                                data-task-filter="concluidas">
+                                Concluídas
+                            </button>
+
+                            <button class="filter"
+                                data-task-filter="todas">
+                                Todas
+                            </button>
+                        </div>
+
+                        <div id="lista-tarefas-dashboard"
+                            class="task-list">
+                        </div>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Aulas de hoje</h2>
+                                <p id="dia-semana"></p>
+                            </div>
+                        </div>
+
+                        <div id="aulas-hoje"></div>
+
+                    </article>
+
+                </div>
+
+                <!-- DISCIPLINAS NO DASHBOARD -->
+                <article class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Minhas disciplinas</h2>
+                            <p>Acompanhe seu desempenho acadêmico.</p>
+                        </div>
+
+                        <button class="btn secondary"
+                            data-page="disciplinas">
+                            Ver todas
+                        </button>
+                    </div>
+
+                    <div class="subjects-grid"
+                        id="disciplinas-dashboard">
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- PÁGINA DE DISCIPLINAS -->
+            <section class="page" id="disciplinas" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ACADÊMICO</p>
+                        <h1>Disciplinas</h1>
+                        <p class="subtitle">
+                            Gerencie suas matérias e acompanhe seu progresso.
+                        </p>
+                    </div>
+
+                    <button class="btn primary"
+                        data-action="nova-disciplina">
+                        + Nova disciplina
+                    </button>
+                </div>
+
+                <div class="toolbar">
+
+                    <input type="search"
+                        id="buscar-disciplina"
+                        placeholder="Buscar disciplina...">
+
+                    <select id="filtro-disciplinas">
+                        <option value="ativas">Disciplinas ativas</option>
+                        <option value="arquivadas">Arquivadas</option>
+                        <option value="todas">Todas</option>
+                    </select>
+
+                </div>
+
+                <div id="lista-disciplinas" class="subjects-grid">
+                </div>
+
+            </section>
+
+
+            <!-- PÁGINA INDIVIDUAL DA DISCIPLINA -->
+            <section class="page" id="disciplina-detalhe" hidden>
+
+                <button class="back-button" data-page="disciplinas">
+                    ← Voltar para disciplinas
+                </button>
+
+                <div id="disciplina-cabecalho"></div>
+
+                <div class="summary-grid" id="disciplina-resumo"></div>
+
+                <div class="subject-tabs">
+
+                    <button class="tab active"
+                        data-subject-tab="atividades">
+                        Atividades
+                    </button>
+
+                    <button class="tab"
+                        data-subject-tab="notas">
+                        Notas
+                    </button>
+
+                    <button class="tab"
+                        data-subject-tab="faltas">
+                        Faltas
+                    </button>
+
+                    <button class="tab"
+                        data-subject-tab="anotacoes">
+                        Anotações
+                    </button>
+
+                </div>
+
+                <div id="disciplina-conteudo"></div>
+
+            </section>
+
+
+            <!-- PÁGINA FINANCEIRA -->
+            <section class="page" id="financeiro" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">PESSOAL</p>
+                        <h1>Financeiro</h1>
+                        <p class="subtitle">
+                            Acompanhe seu dinheiro e suas movimentações.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SELETOR DO CONTROLE FINANCEIRO -->
+                <div class="finance-tabs">
+
+                    <button class="tab active"
+                        data-finance-tab="pessoal">
+                        Finanças pessoais
+                    </button>
+
+                    <button class="tab"
+                        data-finance-tab="apostas">
+                        Registro de apostas
+                    </button>
+
+                </div>
+
+                <!-- FINANÇAS PESSOAIS -->
+                <div id="financeiro-pessoal">
+
+                    <div class="summary-grid">
+
+                        <article class="summary-card balance-card">
+                            <span>Saldo disponível</span>
+                            <h2 id="saldo-pessoal">R$ 0,00</h2>
+
+                            <button class="text-button"
+                                data-action="editar-saldo-pessoal">
+                                Ajustar saldo inicial
+                            </button>
+                        </article>
+
+                        <article class="summary-card">
+                            <span>Receitas do mês</span>
+                            <h2 class="positive" id="total-receitas">
+                                R$ 0,00
+                            </h2>
+                        </article>
+
+                        <article class="summary-card">
+                            <span>Despesas do mês</span>
+                            <h2 class="negative" id="total-despesas">
+                                R$ 0,00
+                            </h2>
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Movimentações</h2>
+                                <p>Histórico de receitas e despesas.</p>
+                            </div>
+
+                            <button class="btn primary"
+                                data-action="nova-movimentacao">
+                                + Movimentação
+                            </button>
+                        </div>
+
+                        <div class="toolbar">
+                            <input type="month" id="mes-financeiro">
+
+                            <select id="filtro-movimentacoes">
+                                <option value="todas">Todas</option>
+                                <option value="receita">Receitas</option>
+                                <option value="despesa">Despesas</option>
+                            </select>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Categoria</th>
+                                        <th>Data</th>
+                                        <th>Valor</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="lista-movimentacoes"></tbody>
+                            </table>
+                        </div>
+
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <h2>Despesas por categoria</h2>
+                        </div>
+
+                        <div id="despesas-categoria"></div>
+                    </article>
+
+                </div>
+
+
+                <!-- REGISTRO FINANCEIRO DE APOSTAS -->
+                <div id="financeiro-apostas" hidden>
+
+                    <div class="summary-grid">
+
+                        <article class="summary-card balance-card">
+                            <span>Saldo registrado</span>
+                            <h2 id="saldo-apostas">R$ 0,00</h2>
+
+                            <button class="text-button"
+                                data-action="editar-saldo-apostas">
+                                Ajustar saldo inicial
+                            </button>
+                        </article>
+
+                        <article class="summary-card">
+                            <span>Ganhos registrados</span>
+                            <h2 class="positive" id="total-ganhos">
+                                R$ 0,00
+                            </h2>
+                        </article>
+
+                        <article class="summary-card">
+                            <span>Perdas registradas</span>
+                            <h2 class="negative" id="total-perdas">
+                                R$ 0,00
+                            </h2>
+                        </article>
+
+                        <article class="summary-card">
+                            <span>Resultado líquido</span>
+                            <h2 id="resultado-apostas">R$ 0,00</h2>
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Histórico financeiro</h2>
+                                <p>
+                                    Registro de ganhos, perdas, depósitos e saques.
+                                </p>
+                            </div>
+
+                            <button class="btn primary"
+                                data-action="novo-resultado">
+                                + Registrar movimentação
+                            </button>
+                        </div>
+
+                        <div class="toolbar">
+                            <input type="month" id="mes-apostas">
+
+                            <select id="filtro-apostas">
+                                <option value="todos">Todos</option>
+                                <option value="ganho">Ganhos</option>
+                                <option value="perda">Perdas</option>
+                                <option value="deposito">Depósitos</option>
+                                <option value="saque">Saques</option>
+                            </select>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Tipo</th>
+                                        <th>Data</th>
+                                        <th>Valor</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="lista-apostas"></tbody>
+                            </table>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONFIGURAÇÕES -->
+            <section class="page" id="configuracoes" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Configurações</h1>
+                        <p class="subtitle">
+                            Personalize seu espaço de organização.
+                        </p>
+                    </div>
+                </div>
+
+                <article class="panel settings-panel">
+
+                    <h2>Perfil</h2>
+
+                    <form id="form-perfil">
+
+                        <div class="form-grid">
+
+                            <label>
+                                Nome
+                                <input type="text"
+                                    id="config-nome" required>
+                            </label>
+
+                            <label>
+                                Curso
+                                <input type="text" id="config-curso">
+                            </label>
+
+                            <label>
+                                Instituição
+                                <input type="text"
+                                    id="config-instituicao">
+                            </label>
+
+                        </div>
+
+                        <button class="btn primary" type="submit">
+                            Salvar perfil
+                        </button>
+
+                    </form>
+
+                </article>
+
+                <article class="panel settings-panel">
+
+                    <h2>Preferências acadêmicas</h2>
+
+                    <form id="form-academico">
+
+                        <div class="form-grid">
+
+                            <label>
+                                Nota mínima para aprovação
+                                <input type="number"
+                                    id="config-nota"
+                                    min="0" max="10"
+                                    step="0.1" value="6" required>
+                            </label>
+
+                            <label>
+                                Frequência mínima (%)
+                                <input type="number"
+                                    id="config-frequencia"
+                                    min="0" max="100"
+                                    value="75" required>
+                            </label>
+
+                        </div>
+
+                        <button class="btn primary" type="submit">
+                            Salvar preferências
+                        </button>
+
+                    </form>
+
+                </article>
+
+                <article class="panel settings-panel">
+
+                    <div class="panel-heading">
+                        <h2>Semestres</h2>
+
+                        <button class="btn secondary"
+                            data-action="novo-semestre">
+                            + Novo semestre
+                        </button>
+                    </div>
+
+                    <div id="lista-semestres"></div>
+
+                </article>
+
+                <article class="panel settings-panel">
+
+                    <h2>Aparência</h2>
+
+                    <div class="theme-options">
+
+                        <button class="theme-option"
+                            data-theme-option="light">
+                            Modo claro
+                        </button>
+
+                        <button class="theme-option"
+                            data-theme-option="dark">
+                            Modo escuro
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="panel settings-panel">
+
+                    <h2>Armazenamento e backup</h2>
+
+                    <p>
+                        Seus dados são armazenados localmente neste navegador.
+                        Exporte uma cópia para evitar perdê-los.
+                    </p>
+
+                    <div class="button-group">
+
+                        <button class="btn secondary" id="exportar-dados">
+                            Exportar backup
+                        </button>
+
+                        <button class="btn secondary" id="importar-dados">
+                            Importar backup
+                        </button>
+
+                        <input type="file" id="arquivo-backup"
+                            accept=".json,application/json" hidden>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            Organização · Personal workspace
+        </footer>
+
+    </div>
+
+
+    <!-- MODAL DE TAREFAS -->
+    <dialog class="modal" id="modal-tarefa">
+
+        <form id="form-tarefa">
+
+            <div class="modal-heading">
+                <h2 id="titulo-modal-tarefa">Nova tarefa</h2>
+                <button type="button" class="close-modal"
+                    aria-label="Fechar">×</button>
+            </div>
+
+            <input type="hidden" id="tarefa-id">
+
+            <label>
+                Título
+                <input type="text" id="tarefa-titulo"
+                    placeholder="Ex.: Lista de exercícios" required>
+            </label>
+
+            <label>
+                Disciplina
+                <select id="tarefa-disciplina" required></select>
+            </label>
+
+            <div class="form-grid">
+
+                <label>
+                    Tipo
+                    <select id="tarefa-tipo">
+                        <option value="atividade">Atividade</option>
+                        <option value="prova">Prova</option>
+                        <option value="trabalho">Trabalho</option>
+                        <option value="estudo">Estudo</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </label>
+
+                <label>
+                    Prazo
+                    <input type="date" id="tarefa-prazo">
+                </label>
+
+            </div>
+
+            <label>
+                Prioridade
+                <select id="tarefa-prioridade">
+                    <option value="normal">Normal</option>
+                    <option value="alta">Alta</option>
+                    <option value="baixa">Baixa</option>
+                </select>
+            </label>
+
+            <label>
+                Descrição
+                <textarea id="tarefa-descricao" rows="3"
+                    placeholder="Informações adicionais..."></textarea>
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" class="btn secondary close-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Salvar tarefa
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- MODAL DE DISCIPLINA -->
+    <dialog class="modal modal-large" id="modal-disciplina">
+
+        <form id="form-disciplina">
+
+            <div class="modal-heading">
+                <h2 id="titulo-modal-disciplina">Nova disciplina</h2>
+                <button type="button" class="close-modal"
+                    aria-label="Fechar">×</button>
+            </div>
+
+            <input type="hidden" id="disciplina-id">
+
+            <label>
+                Nome da disciplina
+                <input type="text" id="disciplina-nome" required>
+            </label>
+
+            <div class="form-grid">
+
+                <label>
+                    Código
+                    <input type="text" id="disciplina-codigo">
+                </label>
+
+                <label>
+                    Nome abreviado
+                    <input type="text" id="disciplina-abreviacao"
+                        placeholder="Para a grade horária">
+                </label>
+
+                <label>
+                    Professor
+                    <input type="text" id="disciplina-professor">
+                </label>
+
+                <label>
+                    Semestre
+                    <select id="disciplina-semestre" required></select>
+                </label>
+
+                <label>
+                    Modalidade
+                    <select id="disciplina-modalidade">
+                        <option value="presencial">Presencial</option>
+                        <option value="ead">EAD</option>
+                        <option value="hibrida">Híbrida</option>
+                    </select>
+                </label>
+
+                <label>
+                    Total de aulas
+                    <input type="number" id="disciplina-total-aulas"
+                        min="1" placeholder="Opcional">
+                </label>
+
+            </div>
+
+            <label>
+                Cor de identificação
+                <input type="color" id="disciplina-cor" value="#6688B5">
+            </label>
+
+            <div class="form-section-heading">
+                <h3>Horários da disciplina</h3>
+
+                <button type="button" class="btn secondary"
+                    id="adicionar-horario">
+                    + Horário
+                </button>
+            </div>
+
+            <div id="disciplina-horarios"></div>
+
+            <p id="aviso-conflito" class="form-warning" hidden></p>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn secondary close-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Salvar disciplina
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- MODELO PARA HORÁRIOS DINÂMICOS -->
+    <template id="template-horario">
+
+        <div class="horario-item">
+
+            <div class="horario-fields">
+
+                <label>
+                    Dia
+                    <select class="horario-dia">
+                        <option value="1">Segunda-feira</option>
+                        <option value="2">Terça-feira</option>
+                        <option value="3">Quarta-feira</option>
+                        <option value="4">Quinta-feira</option>
+                        <option value="5">Sexta-feira</option>
+                        <option value="6">Sábado</option>
+                    </select>
+                </label>
+
+                <label>
+                    Início
+                    <input class="horario-inicio"
+                        type="time" required>
+                </label>
+
+                <label>
+                    Término
+                    <input class="horario-fim"
+                        type="time" required>
+                </label>
+
+                <label>
+                    Sala
+                    <input class="horario-sala"
+                        type="text" placeholder="Ex.: B107">
+                </label>
+
+            </div>
+
+            <button type="button"
+                class="icon-button remover-horario"
+                aria-label="Remover horário">×</button>
+
+        </div>
+
+    </template>
+
+
+    <!-- MODAL DE NOTAS -->
+    <dialog class="modal" id="modal-nota">
+
+        <form id="form-nota">
+
+            <div class="modal-heading">
+                <h2>Registrar nota</h2>
+                <button type="button" class="close-modal">×</button>
+            </div>
+
+            <input type="hidden" id="nota-id">
+
+            <label>
+                Disciplina
+                <select id="nota-disciplina" required></select>
+            </label>
+
+            <label>
+                Avaliação
+                <input type="text" id="nota-titulo" required>
+            </label>
+
+            <div class="form-grid">
+
+                <label>
+                    Valor da avaliação
+                    <input type="number" id="nota-valor"
+                        min="0.01" step="0.01" required>
+                </label>
+
+                <label>
+                    Nota obtida
+                    <input type="number" id="nota-obtida"
+                        min="0" step="0.01" required>
+                </label>
+
+            </div>
+
+            <label>
+                Data
+                <input type="date" id="nota-data">
+            </label>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn secondary close-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Salvar nota
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- MODAL DE FALTAS -->
+    <dialog class="modal" id="modal-falta">
+
+        <form id="form-falta">
+
+            <div class="modal-heading">
+                <h2>Registrar falta</h2>
+                <button type="button" class="close-modal">×</button>
+            </div>
+
+            <input type="hidden" id="falta-id">
+
+            <label>
+                Disciplina
+                <select id="falta-disciplina" required></select>
+            </label>
+
+            <div class="form-grid">
+
+                <label>
+                    Data
+                    <input type="date" id="falta-data" required>
+                </label>
+
+                <label>
+                    Quantidade de aulas perdidas
+                    <input type="number" id="falta-quantidade"
+                        min="1" value="1" required>
+                </label>
+
+            </div>
+
+            <label>
+                Observação
+                <textarea id="falta-observacao" rows="3"></textarea>
+            </label>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn secondary close-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Registrar falta
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- MODAL DE MOVIMENTAÇÕES PESSOAIS -->
+    <dialog class="modal" id="modal-movimentacao">
+
+        <form id="form-movimentacao">
+
+            <div class="modal-heading">
+                <h2>Movimentação financeira</h2>
+                <button type="button" class="close-modal">×</button>
+            </div>
+
+            <input type="hidden" id="movimentacao-id">
+
+            <label>
+                Tipo
+                <select id="movimentacao-tipo">
+                    <option value="despesa">Despesa</option>
+                    <option value="receita">Receita</option>
+                </select>
+            </label>
+
+            <label>
+                Descrição
+                <input type="text"
+                    id="movimentacao-descricao" required>
+            </label>
+
+            <label>
+                Categoria
+                <select id="movimentacao-categoria"></select>
+            </label>
+
+            <div class="form-grid">
+
+                <label>
+                    Valor (R$)
+                    <input type="number" id="movimentacao-valor"
+                        min="0.01" step="0.01" required>
+                </label>
+
+                <label>
+                    Data
+                    <input type="date" id="movimentacao-data" required>
+                </label>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn secondary close-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Salvar movimentação
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- MODAL DE REGISTRO FINANCEIRO DE APOSTAS -->
+    <dialog class="modal" id="modal-aposta">
+
+        <form id="form-aposta">
+
+            <div class="modal-heading">
+                <h2>Registrar movimentação</h2>
+                <button type="button" class="close-modal">×</button>
+            </div>
+
+            <input type="hidden" id="aposta-id">
+
+            <label>
+                Tipo de registro
+                <select id="aposta-tipo">
+                    <option value="ganho">Ganho</option>
+                    <option value="perda">Perda</option>
+                    <option value="deposito">Depósito</option>
+                    <option value="saque">Saque</option>
+                </select>
+            </label>
+
+            <label>
+                Descrição
+                <input type="text" id="aposta-descricao">
+            </label>
+
+            <div class="form-grid">
+
+                <label>
+                    Valor (R$)
+                    <input type="number" id="aposta-valor"
+                        min="0.01" step="0.01" required>
+                </label>
+
+                <label>
+                    Data
+                    <input type="date" id="aposta-data" required>
+                </label>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn secondary close-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Salvar registro
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- MODAL DE SALDO INICIAL -->
+    <dialog class="modal" id="modal-saldo">
+
+        <form id="form-saldo">
+
+            <div class="modal-heading">
+                <h2>Ajustar saldo inicial</h2>
+                <button type="button" class="close-modal">×</button>
+            </div>
+
+            <input type="hidden" id="saldo-tipo">
+
+            <label>
+                Saldo inicial (R$)
+                <input type="number" id="saldo-valor"
+                    step="0.01" required>
+            </label>
+
+            <p class="form-hint">
+                As movimentações registradas serão somadas ou
+                descontadas deste valor.
+            </p>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn secondary close-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Salvar saldo
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- MODAL DE NOVO SEMESTRE -->
+    <dialog class="modal" id="modal-semestre">
+
+        <form id="form-semestre">
+
+            <div class="modal-heading">
+                <h2>Novo semestre</h2>
+                <button type="button" class="close-modal">×</button>
+            </div>
+
+            <label>
+                Identificação do semestre
+                <input type="text" id="semestre-nome"
+                    placeholder="Ex.: 2027.2" required>
+            </label>
+
+            <div class="form-grid">
+
+                <label>
+                    Data de início
+                    <input type="date" id="semestre-inicio">
+                </label>
+
+                <label>
+                    Data de término
+                    <input type="date" id="semestre-fim">
+                </label>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="btn secondary close-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Criar semestre
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- MODAL DE CONFIRMAÇÃO -->
+    <dialog class="modal" id="modal-confirmacao">
+
+        <div class="modal-heading">
+            <h2 id="confirmacao-titulo">Confirmar ação</h2>
+        </div>
+
+        <p id="confirmacao-mensagem"></p>
+
+        <div class="modal-actions">
+            <button class="btn secondary"
+                id="confirmacao-cancelar">
+                Cancelar
+            </button>
+
+            <button class="btn danger"
+                id="confirmacao-executar">
+                Confirmar
+            </button>
+        </div>
+
+    </dialog>
+
+
+    <!-- NOTIFICAÇÕES -->
+    <div id="toast-container" aria-live="polite"></div>
+
+</body>
+</html>
